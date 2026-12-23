@@ -35,6 +35,8 @@
     font-size: var(--fs);
     line-height: 1.75;
     letter-spacing: -.01em;
+    word-break: keep-all;      /* 단어 중간에서 줄이 끊기지 않게 */
+    overflow-wrap: anywhere;
     -webkit-text-size-adjust: 100%;
   }
   .wrap{ max-width: 880px; margin: 0 auto; padding: 0 20px 120px; }
@@ -66,6 +68,7 @@
   h1{ font-size: 2.3em; line-height:1.25; margin: 36px 0 12px; font-weight: 900; letter-spacing: -.02em; }
   .lede{ font-size:1.1em; color: var(--muted); margin: 0 0 12px; }
   h2{ font-size: 1.7em; font-weight: 900; margin: 64px 0 20px; padding-top: 20px; border-top: 4px solid var(--line); letter-spacing:-.02em; }
+  h2[id]{ scroll-margin-top: 3.5em; }  /* 이동 시 상단 바에 가리지 않게 */
   h2 .num{
     display:inline-grid; place-items:center; width:1.5em; height:1.5em; margin-right:.45em;
     background: var(--brand); color:#fff; border-radius:50%; font-size:.78em; vertical-align: middle;
@@ -90,7 +93,7 @@
   .callout li{ margin-bottom:12px; }
   .callout li:last-child{ margin-bottom:0; }
   /* 본문 안 이동 링크 */
-  a.jump{ color: var(--brand-dark); font-weight:800; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+  a.jump{ color: var(--brand-dark); font-weight:800; text-decoration:underline; text-underline-offset:3px; }
   a.jump:active{ opacity:.7; }
 
   /* ---------- 섹션 그림(일러스트) ---------- */
@@ -165,7 +168,7 @@
     width:34px; height:34px; display:grid; place-items:center;
     background: var(--brand); color:#fff; border-radius:50%; font-weight:800;
   }
-  ol.flow .who{ display:inline-block; background:#eef3fb; color: var(--brand-dark); font-weight:700; font-size:.85em; padding:3px 10px; border-radius:999px; margin-bottom:6px; }
+  ol.flow .who{ display:table; background:#eef3fb; color: var(--brand-dark); font-weight:700; font-size:.85em; padding:3px 10px; border-radius:999px; margin-bottom:6px; }
 
   /* ---------- 퀴즈 ---------- */
   .quiz .q{ font-weight:800; font-size:1.08em; margin-bottom:12px; }
@@ -285,7 +288,7 @@
     <span class="lbl">⚠️ 단, 이건 기억하세요</span>
     <ul>
       <li>먼저 <strong>‘장기요양 등급’</strong>을 받아야 이 면제가 적용됩니다. (등급 받는 법은 <a class="jump" href="#qual">아래 “신청할 수 있나요” ↓</a>)</li>
-      <li><strong>식대·간식비·이미용비·1~2인실(상급 침실)</strong> 같은 일부 항목은 면제가 아니라 따로 돈이 듭니다. 큰 방(다인실)을 쓰면 부담이 가장 적습니다.</li>
+      <li><strong>식대·간식비·이미용비</strong>는 면제 항목이 아니지만, 보통 시설로 가는 생계급여로 채워집니다. <strong>1~2인실(상급 침실)</strong>을 쓰면 그 방값은 따로 내야 하니, 큰 방(다인실)이 부담이 가장 적습니다.</li>
     </ul>
   </div>
 
@@ -363,7 +366,13 @@
 
   <div class="callout key">
     <span class="lbl">🏥 요양원에 들어가려면 몇 등급이 필요할까요?</span>
-    <p>등급은 <strong>1~5등급</strong>(+치매 어르신용 인지지원등급)으로 나뉩니다. 요양원 입소는 원칙적으로 <strong>1·2등급</strong>이 대상입니다. <strong>3~5등급</strong>이 나와도 <strong>돌봐 줄 가족이 없거나 집에서 지내기 어려운 사정</strong>이 인정되면 입소할 수 있으니, 그런 사정이 있다면 신청할 때 공단에 꼭 말씀하세요.</p>
+    <p>등급은 <strong>1~5등급</strong>(+치매 어르신용 인지지원등급)으로 나뉩니다. 요양원 입소는 원칙적으로 <strong>1·2등급</strong>이 대상입니다. <strong>3~5등급</strong>이 나와도 길이 있습니다. 아래 같은 사정을 공단이 인정하면 입소할 수 있습니다.</p>
+    <ul>
+      <li>혼자 사시거나, 가족이 <strong>돌봐 드리기 어려울 때</strong></li>
+      <li>사시는 <strong>집 환경이 너무 나쁠 때</strong></li>
+      <li><strong>치매로 인한 행동</strong> 때문에 집에서 돌보기 어려울 때</li>
+    </ul>
+    <p style="margin-top:12px;">해당되면 공단(1577-1000)에 <strong>“요양원에 갈 수 있게 급여종류를 바꾸고 싶다”</strong>고 말씀하세요. 다만 <strong>5등급은 치매 어르신 등급</strong>이라 조건이 더 까다롭습니다.</p>
   </div>
 
   <div class="card claim" aria-open="false">
@@ -407,12 +416,16 @@
     <p style="margin-top:0;font-weight:800;">강릉 → 안양으로 갈 때의 순서</p>
     <ol class="flow">
       <li><span class="who">우리 가족</span>먼저 <strong>장기요양 등급</strong>을 신청해 받습니다. (<a class="jump" href="#qual">위 “신청할 수 있나요” ↑</a>)</li>
-      <li><span class="who">강릉시</span>입소 신청서를 <strong>강릉시(주소지)</strong>에 냅니다.</li>
+      <li><span class="who">우리 가족 → 강릉시</span>요양원과 <strong>계약하기 전에</strong>, 입소 신청서를 <strong>강릉시(주소지)</strong>에 먼저 냅니다.</li>
       <li><span class="who">강릉 ↔ 안양</span>강릉에 자리가 없으면 강릉시가 <strong>안양시와 협의</strong>합니다.</li>
       <li><span class="who">안양시</span>실제 <strong>입소 결정은 안양시</strong>가 합니다.</li>
       <li><span class="who">강릉시</span>입소 의뢰서는 <strong>강릉시</strong>가 시설에 보냅니다.</li>
-      <li><span class="who">주소 이전</span>안양 시설로 주소를 옮기면 <strong>비용 담당 지자체도 안양으로</strong> 바뀝니다.</li>
+      <li><span class="who">우리 가족</span>그다음 <strong>시설과 계약하고 입소</strong>합니다. 안양 시설로 주소를 옮기면 <strong>비용 담당 지자체도 안양으로</strong> 바뀝니다.</li>
     </ol>
+    <div class="callout warn">
+      <span class="lbl">⚠️ 계약부터 하지 마세요</span>
+      <p>의료급여를 받는 어르신은 <strong>시청 신청이 먼저, 요양원 계약이 나중</strong>입니다. 마음에 드는 요양원이 있으면 자리만 알아봐 두고, 계약은 시청에 물어본 뒤에 하세요.</p>
+    </div>
     <p class="hint" style="margin-top:14px;">⚠️ 절차는 지역마다 조금씩 다를 수 있습니다. <strong>강릉시청과 안양시(동안구)의 ‘의료급여·노인복지 담당부서’에 미리 전화</strong>해 두면 가장 정확합니다.</p>
   </div>
 
@@ -479,7 +492,7 @@
   <div class="card">
     <ul class="check" id="checklist">
       <li><input type="checkbox" id="c1"><label for="c1"><strong>장기요양 등급 신청</strong> — 낙상·거동 불편·기억력 저하를 진단서·소견서에 잘 적기</label></li>
-      <li><input type="checkbox" id="c2"><label for="c2"><strong>강릉시청</strong> 의료급여·노인복지 담당부서에 입소 절차 문의</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2"><strong>강릉시청</strong> 의료급여·노인복지 담당부서에 <strong>입소 신청</strong> — 요양원과 계약하기 전에 먼저</label></li>
       <li><input type="checkbox" id="c3"><label for="c3"><strong>안양시(동안구)</strong> 담당부서에 입소 결정·주소 이전 문의</label></li>
       <li><input type="checkbox" id="c4"><label for="c4">입소 계약 전, 시설에 <strong>추가로 드는 돈(식대·간식·1~2인실 등)을 서면으로</strong> 확인</label></li>
       <li><input type="checkbox" id="c5"><label for="c5">주소(전입신고)는 <strong>가족 집이 아니라 요양시설로</strong></label></li>
@@ -516,7 +529,7 @@
       <span class="chev" aria-hidden="true">▾</span>
     </button>
     <div class="body">
-      <p>신청하면 공단 직원이 방문조사를 하고, 보통 <strong>신청일로부터 한 달(30일) 안</strong>에 등급 결과가 나옵니다. (조사가 더 필요하면 최대 30일 더 걸릴 수 있습니다.) 등급을 받은 뒤 시설과 계약하고 입소합니다. 시설 자리 사정에 따라 더 걸릴 수 있으니, 마음에 둔 시설이 있으면 <strong>미리 대기 상담</strong>을 해 두세요.</p>
+      <p>신청하면 공단 직원이 방문조사를 하고, 보통 <strong>신청일로부터 한 달(30일) 안</strong>에 등급 결과가 나옵니다. (조사가 더 필요하면 최대 30일 더 걸릴 수 있습니다.) 등급을 받으면 <strong>시청에 입소 신청</strong>을 하고, 그다음 시설과 계약해 입소합니다. 시설 자리 사정에 따라 더 걸릴 수 있으니, 마음에 둔 시설이 있으면 <strong>미리 대기 상담</strong>을 해 두세요.</p>
     </div>
   </div>
 
@@ -536,7 +549,8 @@
       <span class="chev" aria-hidden="true">▾</span>
     </button>
     <div class="body">
-      <p><strong>기초연금</strong>은 입소 후에도 <strong>어르신 개인에게 그대로</strong> 나옵니다. <strong>생계급여</strong>는 어르신 통장 대신 <strong>시설로 전환 지급</strong>됩니다(식비 등에 쓰임). 즉 받던 지원이 사라지는 게 아니라, 생계급여의 <strong>지급 방식만 바뀌는</strong> 것입니다.</p>
+      <p><strong>기초연금</strong>은 입소 후에도 <strong>어르신 개인에게 그대로</strong> 나옵니다. <strong>생계급여</strong>는 어르신 통장 대신 <strong>시설로 전환 지급</strong>됩니다(식비 등에 쓰임). </p>
+      <p>다만 <strong>주거급여(월세 지원)</strong>를 받고 계셨다면 입소 뒤에는 끊깁니다. 지금 사시는 집의 월세 계약을 언제 정리할지 주민센터와 미리 상의하세요.</p>
     </div>
   </div>
 
@@ -556,7 +570,21 @@
       <span class="chev" aria-hidden="true">▾</span>
     </button>
     <div class="body">
-      <p>결과에 동의하기 어려우면 <strong>공단에 이의신청(심사청구)</strong>을 할 수 있습니다. 또 등급이 안 나와도(등급외) <strong>주야간보호·노인맞춤돌봄서비스</strong> 같은 다른 돌봄을 이용할 수 있으니 공단·시청에 함께 문의하세요. 거동·기억 어려움을 <strong>진단서·소견서에 잘 담아 다시 신청</strong>하는 것도 방법입니다.</p>
+      <p>결과에 동의하기 어려우면 <strong>공단에 이의신청(심사청구)</strong>을 할 수 있습니다. 또 등급이 없어도 <strong>‘통합돌봄’</strong>을 신청할 수 있습니다. 2026년 3월부터 전국에서 시작된 제도로, <strong>주소지 주민센터(행정복지센터)</strong> 한 곳에 신청하면 어르신 형편을 살펴보고 받을 수 있는 돌봄을 찾아 이어 줍니다. 거동·기억 어려움을 <strong>진단서·소견서에 잘 담아 다시 신청</strong>하는 것도 방법입니다.</p>
+    </div>
+  </div>
+
+  <div class="card claim" aria-open="false">
+    <button class="head" type="button">
+      <span class="title">❓ 내년(2027년)에 달라지는 게 있나요?</span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="body">
+      <ul>
+        <li><strong>요양원 이용료</strong>가 조금 오릅니다. 하지만 의료급여를 받는 어르신은 <strong>그대로 0원</strong>이니 걱정하지 않으셔도 됩니다.</li>
+        <li><strong>생계급여</strong> 기준이 오릅니다. (혼자 사는 분 기준 월 최대 82만 원 → <strong>87만 5천 원</strong>쯤) 요양원에 계시면 시설로 가는 돈이라 직접 챙기실 일은 없습니다.</li>
+        <li><strong>기초연금</strong>을 형편이 어려운 분부터 <strong>월 최대 38만 원</strong>으로 올리는 법이 국회에서 논의되고 있습니다. 내년 4월부터가 목표이지만 <strong>아직 확정은 아닙니다.</strong></li>
+      </ul>
     </div>
   </div>
 
@@ -576,7 +604,7 @@
         <li><strong>보건복지상담센터</strong> (기초생활·의료급여): <a class="jump" href="tel:129">129</a></li>
         <li><strong>노인장기요양보험 누리집</strong> (시설 찾기): <a class="jump" href="https://www.longtermcare.or.kr" target="_blank" rel="noopener">longtermcare.or.kr</a></li>
       </ul>
-      <p><strong>참고 안내</strong> <span class="muted">(2026년 10월 기준)</span></p>
+      <p><strong>참고 안내</strong> <span class="muted">(2026년 12월 기준)</span></p>
       <p>이 안내는 법령·보건복지부·건강보험공단 자료를 바탕으로 쉽게 정리한 것입니다. 다만 제도는 해마다 바뀌고 지역마다 절차가 조금씩 다를 수 있습니다.</p>
       <p style="margin-bottom:0;">실제로 진행하실 때는 <strong>강릉시·안양시 담당부서</strong>와 <strong>입소할 시설</strong>에 한 번 더 확인하시는 것이 가장 정확합니다.</p>
     </div>
